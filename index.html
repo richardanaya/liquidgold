@@ -3,38 +3,438 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Liquid Metal Balance</title>
+  <title>Liquid Gold Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
   <style>
-    * {
+    /* ========================================
+       LIQUID GOLD - CLASSLESS DESIGN SYSTEM
+       ======================================== */
+
+    /* --- CSS Custom Properties --- */
+    :root {
+      --gold-50: #fffdf0;
+      --gold-100: #fff8d0;
+      --gold-200: #f0e068;
+      --gold-300: #e8c850;
+      --gold-400: #d4af37;
+      --gold-500: #b89028;
+      --gold-600: #9a7a1a;
+      --gold-700: #826212;
+      --gold-800: #6a4a0a;
+      --gold-900: #503808;
+
+      --surface-light: #f8f7f4;
+      --surface-gold: linear-gradient(135deg, #e0c050 0%, #d4af37 40%, #c9a030 70%, #b89028 100%);
+
+      --border-radius: 28px;
+      --border-radius-sm: 12px;
+      --border-radius-xs: 8px;
+
+      --shadow-sm: 0 2px 4px rgba(100, 70, 20, 0.15);
+      --shadow-md: 0 4px 12px rgba(100, 70, 20, 0.2);
+    }
+
+    /* --- Reset & Base --- */
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
     }
 
-    .card {
+    body {
+      min-height: 100vh;
+      background: var(--surface-light);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--gold-800);
+      line-height: 1.6;
+      padding: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* --- SVG Noise Filter (used by article) --- */
+    svg.noise-filter {
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+
+    /* --- Typography --- */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 1.5em 0 0.5em 0;
+      color: var(--gold-500);
+      letter-spacing: 0.02em;
+    }
+
+    h1:first-child, h2:first-child, h3:first-child { margin-top: 0; }
+
+    h1 { font-size: 3rem; font-weight: 700; }
+    h2 { font-size: 2.25rem; }
+    h3 { font-size: 1.75rem; }
+    h4 { font-size: 1.5rem; font-weight: 500; }
+    h5 { font-size: 1.25rem; font-weight: 500; }
+    h6 { font-size: 1rem; font-weight: 500; }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    a {
+      color: var(--gold-600);
+      text-decoration: underline;
+      text-decoration-color: var(--gold-300);
+      text-underline-offset: 3px;
+      transition: 150ms ease;
+    }
+
+    a:hover {
+      color: var(--gold-700);
+      text-decoration-color: var(--gold-500);
+    }
+
+    strong, b {
+      font-weight: 700;
+      color: var(--gold-700);
+    }
+
+    em, i {
+      font-style: italic;
+      color: var(--gold-600);
+    }
+
+    small {
+      font-size: 0.875rem;
+      color: var(--gold-600);
+    }
+
+    mark {
+      background: var(--gold-200);
+      color: var(--gold-800);
+      padding: 0.1em 0.3em;
+      border-radius: 4px;
+    }
+
+    blockquote {
+      border-left: 4px solid var(--gold-400);
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(184, 144, 40, 0.05) 100%);
+      border-radius: 0 var(--border-radius-xs) var(--border-radius-xs) 0;
+      font-style: italic;
+      color: var(--gold-700);
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--gold-600);
+      font-style: normal;
+    }
+
+    code {
+      font-family: 'SF Mono', Consolas, monospace;
+      font-size: 0.9em;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-800);
+      padding: 0.2em 0.4em;
+      border-radius: 4px;
+      border: 1px solid var(--gold-300);
+    }
+
+    pre {
+      background: linear-gradient(135deg, #2a2010 0%, #1a1408 100%);
+      color: var(--gold-200);
+      padding: 1.5rem;
+      border-radius: var(--border-radius-sm);
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border: 2px solid var(--gold-600);
+    }
+
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    hr {
+      border: none;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+      margin: 2rem 0;
+    }
+
+    /* --- Lists --- */
+    ul, ol {
+      margin: 1rem 0 1rem 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    li::marker {
+      color: var(--gold-500);
+    }
+
+    dl {
+      margin: 1rem 0;
+    }
+
+    dt {
+      font-weight: 700;
+      color: var(--gold-700);
+    }
+
+    dd {
+      margin-left: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* --- Tables --- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      background: var(--surface-light);
+      border-radius: var(--border-radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--gold-200);
+    }
+
+    th {
+      background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-500) 100%);
+      color: var(--gold-50);
+      font-weight: 600;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    tr:hover {
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    /* --- Forms --- */
+    form {
+      margin: 1.5rem 0;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      color: var(--gold-700);
+      margin-bottom: 0.5rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="search"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="date"],
+    input[type="time"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--gold-800);
+      background: #fff;
+      border: 2px solid var(--gold-300);
+      border-radius: var(--border-radius-xs);
+      transition: 150ms ease;
+      outline: none;
+      margin-bottom: 1rem;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--gold-400);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23826212' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    /* Checkbox & Radio */
+    input[type="checkbox"],
+    input[type="radio"] {
+      appearance: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid var(--gold-300);
+      background: #fff;
+      cursor: pointer;
       position: relative;
-      background: linear-gradient(135deg, #e0c050 0%, #d4af37 40%, #c9a030 70%, #b89028 100%);
-      border-radius: 28px;
-      padding: 32px 40px;
-      min-width: 380px;
+      vertical-align: middle;
+      margin-right: 0.5rem;
+    }
+
+    input[type="checkbox"] {
+      border-radius: 4px;
+    }
+
+    input[type="radio"] {
+      border-radius: 50%;
+    }
+
+    input[type="checkbox"]:checked {
+      background: var(--gold-300);
+      border-color: var(--gold-300);
+    }
+
+    input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 5px;
+      height: 10px;
+      border: solid #fff;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+
+    input[type="radio"]:checked {
+      border-color: var(--gold-300);
+    }
+
+    input[type="radio"]:checked::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 10px;
+      height: 10px;
+      background: var(--gold-300);
+      border-radius: 50%;
+    }
+
+    /* Range slider */
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      appearance: none;
+      background: var(--gold-200);
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 1rem 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-500) 100%);
+      border-radius: 50%;
+      border: 2px solid var(--gold-600);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* --- Buttons --- */
+    button,
+    input[type="submit"],
+    input[type="button"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--gold-900);
+      background: linear-gradient(135deg, var(--gold-200) 0%, var(--gold-400) 50%, var(--gold-500) 100%);
+      border: 2px solid var(--gold-600);
+      border-radius: var(--border-radius-xs);
+      cursor: pointer;
+      transition: 150ms ease;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    button:hover,
+    input[type="submit"]:hover,
+    input[type="button"]:hover {
+      background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-500) 50%, var(--gold-600) 100%);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: var(--shadow-sm);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Outline button variant using data attribute */
+    button[data-variant="outline"] {
+      background: transparent;
+      color: var(--gold-600);
+    }
+
+    button[data-variant="outline"]:hover {
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    /* --- Article = Gold Card Component --- */
+    article {
+      position: relative;
+      background: var(--surface-gold);
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      margin: 2rem 0;
       overflow: hidden;
     }
 
-    /* Chrome border effect */
-    .card::before {
+    article::before {
       content: '';
       position: absolute;
       inset: 0;
-      border-radius: 28px;
+      border-radius: var(--border-radius);
       padding: 4px;
       background: linear-gradient(
         var(--chrome-angle, 160deg),
@@ -49,35 +449,19 @@
         #d4b85a 90%,
         #fff5b8 100%
       );
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
       animation: chrome-shift 20s ease-in-out infinite;
     }
 
-    @property --chrome-angle {
-      syntax: '<angle>';
-      initial-value: 160deg;
-      inherits: false;
-    }
-
-    @keyframes chrome-shift {
-      0%, 100% { --chrome-angle: 160deg; }
-      50% { --chrome-angle: 200deg; }
-    }
-
-    /* Animated shine on border */
-    .card::after {
+    article::after {
       content: '';
       position: absolute;
       inset: 0;
-      border-radius: 28px;
+      border-radius: var(--border-radius);
       padding: 4px;
       background: conic-gradient(
         from var(--shine-angle, 0deg),
@@ -87,16 +471,70 @@
         rgba(255, 252, 230, 1) 355deg,
         rgba(255, 248, 200, 0.6) 360deg
       );
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       animation: border-shine 12s linear infinite;
       pointer-events: none;
+    }
+
+    /* Noise texture inside article */
+    article > div:first-child[aria-hidden="true"] {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--border-radius);
+      background: #a08020;
+      filter: url(#noise) contrast(2.5);
+      opacity: 0.5;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    article > *:not([aria-hidden="true"]) {
+      position: relative;
+      z-index: 2;
+    }
+
+    article header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    article header span {
+      color: var(--gold-700);
+    }
+
+    /* Gold text effect for data elements */
+    article data,
+    data[data-gold] {
+      display: block;
+      font-size: 3.5rem;
+      font-weight: 700;
+      font-family: 'Cinzel', serif;
+      letter-spacing: -2px;
+      background: linear-gradient(
+        180deg,
+        var(--gold-100) 0%,
+        var(--gold-300) 20%,
+        var(--gold-400) 40%,
+        var(--gold-600) 70%,
+        var(--gold-700) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--gold-700);
+      filter: drop-shadow(0 1px 0 rgba(255, 250, 200, 0.7)) drop-shadow(0 2px 5px rgba(40, 25, 5, 0.5));
+    }
+
+    @property --chrome-angle {
+      syntax: '<angle>';
+      initial-value: 160deg;
+      inherits: false;
     }
 
     @property --shine-angle {
@@ -105,140 +543,393 @@
       inherits: false;
     }
 
+    @keyframes chrome-shift {
+      0%, 100% { --chrome-angle: 160deg; }
+      50% { --chrome-angle: 200deg; }
+    }
+
     @keyframes border-shine {
       0% { --shine-angle: 0deg; }
       100% { --shine-angle: 360deg; }
     }
 
-    .header {
-      display: flex;
-      justify-content: space-between;
+    /* --- Aside = Pill/Badge --- */
+    aside {
+      display: inline-flex;
       align-items: center;
-      margin-bottom: 16px;
+      gap: 0.25rem;
+      padding: 0.375rem 0.875rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gold-700);
+      background: rgba(212, 175, 55, 0.15);
+      border-radius: 9999px;
     }
 
-    .label {
-      color: #6b5020;
-      font-size: 16px;
+    /* --- Progress --- */
+    progress {
+      width: 100%;
+      height: 12px;
+      appearance: none;
+      border: none;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    progress::-webkit-progress-bar {
+      background: var(--gold-100);
+      border-radius: 6px;
+    }
+
+    progress::-webkit-progress-value {
+      background: linear-gradient(90deg, var(--gold-400) 0%, var(--gold-600) 100%);
+      border-radius: 6px;
+    }
+
+    /* --- Details/Summary --- */
+    details {
+      margin: 1rem 0;
+      border: 2px solid var(--gold-300);
+      border-radius: var(--border-radius-xs);
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 1rem;
+      font-weight: 600;
+      color: var(--gold-700);
+      background: rgba(212, 175, 55, 0.1);
+      cursor: pointer;
+      transition: 150ms ease;
+    }
+
+    summary:hover {
+      background: rgba(212, 175, 55, 0.2);
+    }
+
+    details[open] summary {
+      border-bottom: 2px solid var(--gold-300);
+    }
+
+    details > *:not(summary) {
+      padding: 1rem;
+    }
+
+    /* --- Figure = Alert/Notice --- */
+    figure {
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: var(--border-radius-xs);
+      border-left: 4px solid var(--gold-500);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    figure figcaption {
+      font-weight: 600;
+      color: var(--gold-700);
+    }
+
+    /* --- Section spacing --- */
+    section {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--gold-200);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* --- Header = Page Header --- */
+    body > header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    body > header p {
+      color: var(--gold-600);
+    }
+
+    /* --- Fieldset for form grouping --- */
+    fieldset {
+      border: 2px solid var(--gold-300);
+      border-radius: var(--border-radius-xs);
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    legend {
+      font-weight: 600;
+      color: var(--gold-700);
+      padding: 0 0.5rem;
+    }
+
+    /* --- Output element --- */
+    output {
+      display: block;
+      padding: 0.5rem 1rem;
+      background: rgba(212, 175, 55, 0.1);
+      border-radius: var(--border-radius-xs);
+      color: var(--gold-700);
       font-weight: 500;
     }
 
-    .account {
-      color: #6b5020;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      background: rgba(100, 70, 20, 0.12);
-      padding: 6px 14px;
-      border-radius: 20px;
+    /* --- Meter element --- */
+    meter {
+      width: 100%;
+      height: 12px;
     }
 
-    .account::after {
-      content: '';
-      border: solid #6b5020;
-      border-width: 0 1.5px 1.5px 0;
-      padding: 2.5px;
-      transform: rotate(45deg);
-      margin-top: -2px;
-    }
-
-    .balance {
-      position: relative;
-      font-size: 72px;
-      font-weight: 700;
-      letter-spacing: -2px;
-      line-height: 1;
-    }
-
-    /* Gold chrome text effect */
-    .balance-text {
-      position: relative;
+    /* --- kbd element --- */
+    kbd {
       display: inline-block;
-      background: linear-gradient(
-        180deg,
-        #fff8d0 0%,
-        #e8c850 20%,
-        #d4af37 40%,
-        #a07818 70%,
-        #785510 100%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-stroke: 1px #826212;
-      filter:
-        drop-shadow(0 1px 0 rgba(255, 250, 200, 0.7))
-        drop-shadow(0 2px 5px rgba(40, 25, 5, 0.6));
+      padding: 0.2em 0.5em;
+      font-family: 'SF Mono', Consolas, monospace;
+      font-size: 0.85em;
+      background: var(--gold-100);
+      border: 1px solid var(--gold-300);
+      border-radius: 4px;
+      box-shadow: 0 2px 0 var(--gold-300);
     }
 
-    .cents {
-      font-size: 36px;
-      font-weight: 600;
-      vertical-align: top;
-      margin-top: 8px;
-      display: inline-block;
-      background: linear-gradient(
-        180deg,
-        #fff8d0 0%,
-        #e0c040 25%,
-        #b89020 55%,
-        #785510 100%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-stroke: 1px #826212;
-      filter:
-        drop-shadow(0 1px 0 rgba(255, 250, 200, 0.7))
-        drop-shadow(0 2px 5px rgba(40, 25, 5, 0.6));
+    /* --- abbr element --- */
+    abbr[title] {
+      text-decoration: underline dotted var(--gold-400);
+      cursor: help;
     }
 
-    /* SVG noise overlay for gold foil texture */
-    .noise {
-      position: absolute;
-      inset: 0;
-      border-radius: 28px;
-      background: #a08020;
-      filter: url(#noise) contrast(2.5);
-      opacity: 0.5;
-      mix-blend-mode: soft-light;
-      pointer-events: none;
-      z-index: 10;
+    /* --- Address --- */
+    address {
+      font-style: normal;
+      color: var(--gold-700);
+      margin: 1rem 0;
     }
 
-    /* Ambient glow */
-    .glow {
-      position: absolute;
-      width: 200px;
-      height: 200px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
-      top: -50px;
-      right: -50px;
-      pointer-events: none;
+    /* --- Time --- */
+    time {
+      color: var(--gold-600);
+    }
+
+    /* --- Dialog --- */
+    dialog {
+      border: 2px solid var(--gold-400);
+      border-radius: var(--border-radius-sm);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    dialog::backdrop {
+      background: rgba(80, 56, 8, 0.5);
     }
   </style>
 </head>
 <body>
-  <!-- SVG noise filter -->
-  <svg style="position: absolute; width: 0; height: 0;">
+  <!-- SVG Noise Filter -->
+  <svg class="noise-filter">
     <filter id="noise">
       <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/>
       <feColorMatrix type="saturate" values="0"/>
     </filter>
   </svg>
 
-  <div class="card">
-    <div class="noise"></div>
-    <div class="glow"></div>
-    <div class="header">
-      <span class="label">Your balance</span>
-      <span class="account">***2312</span>
-    </div>
-    <div class="balance">
-      <span class="balance-text">$3,200</span><span class="cents">.31</span>
-    </div>
-  </div>
+  <!-- Page Header -->
+  <header>
+    <h1>Liquid Gold</h1>
+    <p>A classless CSS design system with chrome metal aesthetics</p>
+  </header>
+
+  <!-- Gold Card (using article) -->
+  <section>
+    <h2>Card Component</h2>
+    <article>
+      <div aria-hidden="true"></div>
+      <header>
+        <span>Your balance</span>
+        <aside>***2312</aside>
+      </header>
+      <data value="3200.31">$3,200<small>.31</small></data>
+    </article>
+  </section>
+
+  <!-- Typography -->
+  <section>
+    <h2>Typography</h2>
+    <h1>Heading 1</h1>
+    <h2>Heading 2</h2>
+    <h3>Heading 3</h3>
+    <h4>Heading 4</h4>
+    <h5>Heading 5</h5>
+    <h6>Heading 6</h6>
+
+    <p>This is a paragraph with <strong>bold text</strong>, <em>italic text</em>, and a <a href="#">hyperlink</a>. You can also use <mark>highlighted text</mark>, <code>inline code</code>, and <kbd>keyboard</kbd> keys.</p>
+
+    <p>Use <abbr title="Hypertext Markup Language">HTML</abbr> abbreviations and <time datetime="2024-01-01">dates</time> too.</p>
+
+    <blockquote>
+      "Gold is the money of kings, silver is the money of gentlemen, barter is the money of peasants."
+      <cite>- Norm Franz</cite>
+    </blockquote>
+
+    <pre><code>// Code block example
+const goldValue = 3200.31;
+console.log(`Balance: $${goldValue}`);</code></pre>
+  </section>
+
+  <!-- Lists -->
+  <section>
+    <h2>Lists</h2>
+    <h4>Unordered List</h4>
+    <ul>
+      <li>Gold bars</li>
+      <li>Gold coins</li>
+      <li>Gold jewelry
+        <ul>
+          <li>Rings</li>
+          <li>Necklaces</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h4>Ordered List</h4>
+    <ol>
+      <li>Mine the gold</li>
+      <li>Refine the ore</li>
+      <li>Cast into bars</li>
+      <li>Store securely</li>
+    </ol>
+
+    <h4>Definition List</h4>
+    <dl>
+      <dt>24 Karat</dt>
+      <dd>Pure gold, 99.9% gold content</dd>
+      <dt>18 Karat</dt>
+      <dd>75% gold, 25% other metals</dd>
+    </dl>
+  </section>
+
+  <!-- Table -->
+  <section>
+    <h2>Table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Asset</th>
+          <th>Weight</th>
+          <th>Purity</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Gold Bar</td>
+          <td>1 oz</td>
+          <td>99.99%</td>
+          <td>$2,045</td>
+        </tr>
+        <tr>
+          <td>Gold Coin</td>
+          <td>1/2 oz</td>
+          <td>91.67%</td>
+          <td>$1,050</td>
+        </tr>
+        <tr>
+          <td>Gold Chain</td>
+          <td>25g</td>
+          <td>75%</td>
+          <td>$1,230</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Buttons -->
+  <section>
+    <h2>Buttons</h2>
+    <p>
+      <button>Primary Button</button>
+      <button data-variant="outline">Outline Button</button>
+      <button disabled>Disabled</button>
+    </p>
+  </section>
+
+  <!-- Forms -->
+  <section>
+    <h2>Form Elements</h2>
+    <form>
+      <label for="text">Text Input</label>
+      <input type="text" id="text" placeholder="Enter your name">
+
+      <label for="email">Email Input</label>
+      <input type="email" id="email" placeholder="you@example.com">
+
+      <label for="select">Select</label>
+      <select id="select">
+        <option>Choose an option</option>
+        <option>24 Karat Gold</option>
+        <option>18 Karat Gold</option>
+        <option>14 Karat Gold</option>
+      </select>
+
+      <label for="textarea">Textarea</label>
+      <textarea id="textarea" placeholder="Enter your message..."></textarea>
+
+      <label for="range">Range Slider</label>
+      <input type="range" id="range" min="0" max="100" value="50">
+
+      <fieldset>
+        <legend>Options</legend>
+        <label><input type="checkbox" checked> Checkbox option</label><br>
+        <label><input type="radio" name="radio" checked> Radio option 1</label><br>
+        <label><input type="radio" name="radio"> Radio option 2</label>
+      </fieldset>
+
+      <button type="submit">Submit Form</button>
+    </form>
+  </section>
+
+  <!-- Progress -->
+  <section>
+    <h2>Progress Bar</h2>
+    <progress value="65" max="100"></progress>
+    <small>65% Complete</small>
+  </section>
+
+  <!-- Details/Accordion -->
+  <section>
+    <h2>Accordion</h2>
+    <details>
+      <summary>What is the purity of 24K gold?</summary>
+      <p>24 karat gold is considered pure gold, with a fineness of 999.9 parts per thousand.</p>
+    </details>
+    <details>
+      <summary>How is gold measured?</summary>
+      <p>Gold is typically measured in troy ounces. One troy ounce equals approximately 31.1 grams.</p>
+    </details>
+    <details open>
+      <summary>Why invest in gold?</summary>
+      <p>Gold serves as a hedge against inflation and currency devaluation, maintains value during economic uncertainty, and provides portfolio diversification.</p>
+    </details>
+  </section>
+
+  <!-- Alert (using figure) -->
+  <section>
+    <h2>Alerts</h2>
+    <figure>
+      <figcaption>Notice</figcaption>
+      <p>Gold prices are updated every 15 minutes during market hours.</p>
+    </figure>
+  </section>
+
+  <!-- Address -->
+  <section>
+    <h2>Address</h2>
+    <address>
+      Gold Vault Treasury<br>
+      123 Bullion Street<br>
+      Fort Knox, KY 40121
+    </address>
+  </section>
+
 </body>
 </html>

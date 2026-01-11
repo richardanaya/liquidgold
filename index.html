@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquid Metal Balance</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .card {
+      position: relative;
+      background: linear-gradient(135deg, #e0c050 0%, #d4af37 40%, #c9a030 70%, #b89028 100%);
+      border-radius: 28px;
+      padding: 32px 40px;
+      min-width: 380px;
+      overflow: hidden;
+    }
+
+    /* Chrome border effect */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      padding: 4px;
+      background: linear-gradient(
+        var(--chrome-angle, 160deg),
+        #fffde8 0%,
+        #d4a84b 10%,
+        #8b6914 25%,
+        #3d2e08 40%,
+        #6b5a1e 50%,
+        #fff8c4 55%,
+        #c9a227 65%,
+        #5c4510 80%,
+        #d4b85a 90%,
+        #fff5b8 100%
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      animation: chrome-shift 20s ease-in-out infinite;
+    }
+
+    @property --chrome-angle {
+      syntax: '<angle>';
+      initial-value: 160deg;
+      inherits: false;
+    }
+
+    @keyframes chrome-shift {
+      0%, 100% { --chrome-angle: 160deg; }
+      50% { --chrome-angle: 200deg; }
+    }
+
+    /* Animated shine on border */
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      padding: 4px;
+      background: conic-gradient(
+        from var(--shine-angle, 0deg),
+        transparent 0deg,
+        transparent 340deg,
+        rgba(255, 248, 200, 0.6) 350deg,
+        rgba(255, 252, 230, 1) 355deg,
+        rgba(255, 248, 200, 0.6) 360deg
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: border-shine 12s linear infinite;
+      pointer-events: none;
+    }
+
+    @property --shine-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes border-shine {
+      0% { --shine-angle: 0deg; }
+      100% { --shine-angle: 360deg; }
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .label {
+      color: #6b5020;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .account {
+      color: #6b5020;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: rgba(100, 70, 20, 0.12);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .account::after {
+      content: '';
+      border: solid #6b5020;
+      border-width: 0 1.5px 1.5px 0;
+      padding: 2.5px;
+      transform: rotate(45deg);
+      margin-top: -2px;
+    }
+
+    .balance {
+      position: relative;
+      font-size: 72px;
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+
+    /* Gold chrome text effect */
+    .balance-text {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(
+        180deg,
+        #fff8d0 0%,
+        #e8c850 20%,
+        #d4af37 40%,
+        #a07818 70%,
+        #785510 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1px #826212;
+      filter:
+        drop-shadow(0 1px 0 rgba(255, 250, 200, 0.7))
+        drop-shadow(0 2px 5px rgba(40, 25, 5, 0.6));
+    }
+
+    .cents {
+      font-size: 36px;
+      font-weight: 600;
+      vertical-align: top;
+      margin-top: 8px;
+      display: inline-block;
+      background: linear-gradient(
+        180deg,
+        #fff8d0 0%,
+        #e0c040 25%,
+        #b89020 55%,
+        #785510 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1px #826212;
+      filter:
+        drop-shadow(0 1px 0 rgba(255, 250, 200, 0.7))
+        drop-shadow(0 2px 5px rgba(40, 25, 5, 0.6));
+    }
+
+    /* SVG noise overlay for gold foil texture */
+    .noise {
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      background: #a08020;
+      filter: url(#noise) contrast(2.5);
+      opacity: 0.5;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Ambient glow */
+    .glow {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+      top: -50px;
+      right: -50px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- SVG noise filter -->
+  <svg style="position: absolute; width: 0; height: 0;">
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </svg>
+
+  <div class="card">
+    <div class="noise"></div>
+    <div class="glow"></div>
+    <div class="header">
+      <span class="label">Your balance</span>
+      <span class="account">***2312</span>
+    </div>
+    <div class="balance">
+      <span class="balance-text">$3,200</span><span class="cents">.31</span>
+    </div>
+  </div>
+</body>
+</html>
